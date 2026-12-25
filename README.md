@@ -28,3 +28,7 @@ Pilot targeting NUCLEO-F429ZI with an external W5100 or W5500 shield. The MCU ha
 Cross-compiled with PlatformIO ststm32, Arduino framework, NUCLEO-F429ZI, Ethernet 2.0.2 and ArduinoJson 7.3.2. Neither physical shield nor a live STM32 handshake has been verified. This is a pilot.
 
 The library includes a client-only subset of [Mbed TLS 3.6.8](https://github.com/Mbed-TLS/mbedtls/tree/mbedtls-3.6.8) in src/mbedtls, src/psa and src/tls, under the [upstream license](LICENSE-MbedTLS). The custom mbedtls_config.h enables PSK with AES-128-GCM and DTLS replay checks. Avoid linking a second implementation of Mbed TLS in the same sketch.
+
+## [Try it yourself](examples/TimedRelay)
+
+Send ch1=on and watch for off after 10 seconds. Another on restarts the timer. The LED follows the local loop even when the gateway is unavailable. Blocking network calls can delay the timer. Use an unloaded LED for this demo.
